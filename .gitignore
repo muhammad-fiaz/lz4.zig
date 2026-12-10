@@ -25,16 +25,14 @@ yarn-error.log*
 pnpm-debug.log*
 
 # Local environment & temporary files
-.env
-.env.local
 *.local
 *.log
 .DS_Store
 Thumbs.db
 
 # IDE & Editor artifacts
-.vscode/
 .idea/
 *.swp
 *.swo
 *~
+config.bat
