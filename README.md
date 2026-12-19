@@ -11,8 +11,6 @@
 <a href="https://github.com/muhammad-fiaz/lz4.zig/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License"></a>
 <img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos-blue" alt="Supported Platforms">
 <a href="https://github.com/muhammad-fiaz/lz4.zig/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/lz4.zig?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
-<a href="https://pay.muhammadfiaz.com"><img src="https://img.shields.io/badge/Sponsor-pay.muhammadfiaz.com-ff69b4?style=flat&logo=heart" alt="Sponsor"></a>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-GitHub-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
 <a href="https://hits.sh/muhammad-fiaz/lz4.zig/"><img src="https://hits.sh/muhammad-fiaz/lz4.zig.svg?label=Visitors&extraCount=0&color=green" alt="Repo Visitors"></a>
 
 <p><em>Fast, native LZ4 compression for Zig.</em></p>
@@ -21,6 +19,7 @@
 <a href="https://muhammad-fiaz.github.io/lz4.zig/api/">API Reference</a> |
 <a href="https://muhammad-fiaz.github.io/lz4.zig/guide/getting-started">Quick Start</a> |
 <a href="CONTRIBUTING.md">Contributing</a></b>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 </div>
 
@@ -137,8 +136,8 @@ const target = b.standardTargetOptions(.{});
 const optimize = b.standardOptimizeOption(.{});
 
 const lz4_dep = b.dependency("lz4", .{
-    .target = target,
-    .optimize = optimize,
+ .target = target,
+ .optimize = optimize,
 });
 exe.root_module.addImport("lz4", lz4_dep.module("lz4"));
 ```
@@ -154,18 +153,18 @@ const std = @import("std");
 const lz4 = @import("lz4");
 
 pub fn main() !void {
-    const allocator = std.heap.page_allocator;
-    const data = "Native LZ4 compression in pure Zig 0.17.0!";
+ const allocator = std.heap.page_allocator;
+ const data = "Native LZ4 compression in pure Zig 0.17.0!";
 
-    // Compress (standard LZ4 frame)
-    const compressed = try lz4.compress(allocator, data);
-    defer allocator.free(compressed);
+ // Compress (standard LZ4 frame)
+ const compressed = try lz4.compress(allocator, data);
+ defer allocator.free(compressed);
 
-    // Decompress
-    const decompressed = try lz4.decompress(allocator, compressed);
-    defer allocator.free(decompressed);
+ // Decompress
+ const decompressed = try lz4.decompress(allocator, compressed);
+ defer allocator.free(decompressed);
 
-    std.debug.print("Restored: {s}\n", .{decompressed});
+ std.debug.print("Restored: {s}\n", .{decompressed});
 }
 ```
 
@@ -183,15 +182,15 @@ const decomp_len = try lz4.decompressInto(out_buf[0..comp_len], &restored_buf);
 
 ```zig
 const compressed = try lz4.compressWithOptions(allocator, data, .{
-    .level = 9,                   // 1 = fast, 2..12 = High Compression (HC)
-    .blockMaxSize = .max256KB,    // .max64KB, .max256KB, .max1MB, .max4MB
-    .contentChecksum = true,      // append xxHash-32 content checksum
-    .blockChecksum = false,       // per-block xxHash-32 checksum
+ .level = 9, // 1 = fast, 2..12 = High Compression (HC)
+ .blockMaxSize = .max256KB, // .max64KB, .max256KB, .max1MB, .max4MB
+ .contentChecksum = true, // append xxHash-32 content checksum
+ .blockChecksum = false, // per-block xxHash-32 checksum
 });
 defer allocator.free(compressed);
 
 const decompressed = try lz4.decompressWithOptions(allocator, compressed, .{
-    .maxOutputSize = 10 * 1024 * 1024, // protect against decompression bombs
+ .maxOutputSize = 10 * 1024 * 1024, // protect against decompression bombs
 });
 defer allocator.free(decompressed);
 ```
@@ -260,9 +259,9 @@ defer sd.deinit();
 try sd.feed(chunk);
 var out_buf: [4096]u8 = undefined;
 while (!sd.isFinished()) {
-    const n = try sd.take(&out_buf);
-    if (n == 0) break;
-    // process out_buf[0..n]
+ const n = try sd.take(&out_buf);
+ if (n == 0) break;
+ // process out_buf[0..n]
 }
 ```
 
@@ -390,3 +389,7 @@ This project does not depend on the upstream implementation.
 ## License
 
 MIT License - see [LICENSE](LICENSE) for details.
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).
